@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102b3f"><meta name="description" content="Offline QA and Supply Chain management workspace">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>QA & Supply Chain Pro</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="auth" class="auth-wrap">
+  <div class="auth-card">
+    <div class="brand-mark">Q<span>+</span></div><p class="eyebrow">QUALITY • OPERATIONS • SUPPLY CHAIN</p>
+    <h1>QA & Supply Chain <em>Pro</em></h1><p id="authIntro" class="muted">Set a password to protect this workspace.</p>
+    <form id="authForm"><label id="passwordLabel" for="passwordInput">Create password</label><input id="passwordInput" type="password" minlength="6" autocomplete="new-password" required placeholder="At least 6 characters"><label id="confirmLabel" for="confirmInput">Confirm password</label><input id="confirmInput" type="password" minlength="6" autocomplete="new-password" required placeholder="Repeat password"><button class="primary wide" id="authSubmit">Create workspace</button><p id="authError" class="error" role="alert"></p></form>
+    <p class="tiny muted">Your records are stored in this browser on this device. Keep regular backups.</p>
+  </div>
+</div>
+<div id="app" class="app hidden">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-brand"><div class="brand-mark small">Q<span>+</span></div><div><b>QA & Supply Chain</b><small>PRO WORKSPACE</small></div></div>
+    <nav id="nav"></nav>
+    <div class="side-bottom"><span class="online-dot"></span><span data-i18n="localMode">Local storage</span><button id="logoutBtn" class="ghost small-btn" data-i18n="lock">Lock</button></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><button id="menuBtn" class="icon-btn" aria-label="Menu">☰</button><div><p class="eyebrow" data-i18n="workspace">WORKSPACE</p><h2 id="pageTitle">Dashboard</h2></div><div class="top-actions"><button id="langBtn" class="outline">العربية</button><button id="backupBtn" class="outline" data-i18n="backup">Backup</button></div></header>
+    <section id="view" class="view"></section>
+    <footer>QA & Supply Chain Pro <span>•</span> Offline-first workspace</footer>
+  </main>
+</div>
+<input type="file" id="restoreInput" accept="application/json,.json" hidden>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script><script src="app.js"></script>
+</body></html>
