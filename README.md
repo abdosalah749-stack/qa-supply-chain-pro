@@ -1,32 +1,23 @@
-# QA & Supply Chain Pro
+# RAWAN WATER – QA Management System v2
 
-An independent, offline-first bilingual (English/Arabic) QA and Supply Chain record-keeping PWA starter.
+A standalone, bilingual (Arabic/English) Progressive Web App tailored to a bottled-water factory.
 
-## Included in this first runnable build
-- First-run password setup and lock screen (single local user).
-- English / Arabic interface and bilingual Excel column headers.
-- Local IndexedDB storage for QA, QC, Risk Assessment, NC, CAPA, Pest Control, Warehouse, Receiving, Shipping and Supplier Evaluation records.
-- Create, search, edit and delete records.
-- Risk score and risk band calculation (likelihood × severity).
-- XLSX export per module using SheetJS.
-- JSON backup and restore.
-- PWA manifest and service worker for app-shell caching.
+## Deploy on GitHub Pages safely
+1. Keep your existing repository unchanged.
+2. Create a new branch named `rawan-water-v2`.
+3. Upload these files to the root of that branch (index.html, manifest.webmanifest, sw.js, icon.svg, README.md).
+4. Preview/test the branch before changing the production Pages source.
 
-## Run locally
-For best results serve this folder over localhost or HTTPS (service workers require a secure context):
+## Features
+- First-run password setup and recovery code. Recovery changes the password without deleting records.
+- IndexedDB local records; no cloud sync.
+- Dashboard and modules for QA inspections, water quality, production QA, breakdowns, GMP, risk register, NC/CAPA, pest control, batch release.
+- Automatic downtime duration and risk score calculation.
+- JSON backup/restore and CSV exports compatible with Excel.
+- Arabic/English interface and installable PWA shell.
 
-```bash
-python -m http.server 8080
-```
-Then open `http://localhost:8080`.
-
-You can also deploy the folder contents to any static HTTPS host (for example GitHub Pages). On first load, allow the SheetJS CDN script to load once; after caching, the app shell is available offline. XLSX export requires the SheetJS library to be available. For fully offline Excel export on a fresh install, bundle `xlsx.full.min.js` locally instead of using the CDN script in `index.html`.
-
-## Important security and data notes
-- The password hash is derived with PBKDF2 and a random salt. This locks the app UI but does **not** encrypt IndexedDB records at rest. Do not store highly sensitive or regulated data in this starter build.
-- Data is local to the browser profile/device. Clearing browser site data can erase records. Use Backup regularly and test Restore.
-- This is a first functional foundation, not a validated ISO/HACCP compliance product. Review form fields, scoring thresholds, document control, access control, audit trail and retention rules before operational deployment.
-- A production release should add encrypted storage, robust migration/versioning, audit logs, configurable scoring matrix, print/PDF templates, and tested offline dependency bundling.
-
-## V1.1 offline-export improvement
-The service worker now attempts to cache the SheetJS Excel library during installation and serves it from cache when offline. Connect to the internet on the first install and open the app once to allow the library to be cached. The **Export all records** action now creates one workbook with a separate worksheet for each populated module instead of triggering multiple downloads.
+## Important
+- Records are stored only in the browser/device. Clearing site data can erase them. Back up regularly and test restore.
+- The password is a local access lock, not server-side authentication or encryption of the database.
+- This is a recordkeeping tool, not an ISO 22000/HACCP-certified system. Use approved factory procedures, specifications, limits, and release authority.
+- For production use, add secure server-side authentication, encrypted backups, audit logs, access roles, tested offline synchronization, and approved controlled forms.
